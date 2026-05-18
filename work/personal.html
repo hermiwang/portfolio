@@ -334,9 +334,20 @@
     color: var(--muted);
     border-top: 1px solid var(--rule);
   }
+  /* footer link color */
+  .foot a { color: var(--accent); text-decoration: none; }
+  .foot a:visited { color: var(--accent); }
+  .foot a:hover { color: var(--accent); text-decoration: underline; }
+
+  /* Letters Home — never crop. Use contain so the full image always shows. */
+  .img-slot.letters-home > img { object-fit: contain; }
 
   /* Responsive */
   @media (max-width: 980px) {
+    /* Inline width/height/margin would overflow the narrower mobile media frame
+       and get clipped by .project-media overflow: hidden — override to full-frame. */
+    .img-slot.letters-home { width: 100% !important; height: 100% !important; margin: 0 !important; }
+
     .nav { padding: 22px 24px; }
     .nav-name, .nav-links a { font-size: 20px; }
     .nav-links { display: none; }
@@ -419,7 +430,7 @@
 
   <article class="project" data-hover data-screen-label="P02 Letters Home">
     <div class="project-media" style="background-color: rgb(255, 255, 255)">
-      <span class="img-slot" style="width: 362px; height: 485.1px; margin: 0px 0px 0px 100px"><img src="../assets/images/personal-02.webp" alt="Letters Home" fetchpriority="high"></span>
+      <span class="img-slot letters-home" style="width: 362px; height: 485.1px; margin: 0px 0px 0px 100px"><img src="../assets/images/personal-02.webp" alt="Letters Home" fetchpriority="high"></span>
     </div>
     <div class="project-desc">
       <h2 class="project-title">My Heart Must Do the Crying</h2>
@@ -493,8 +504,8 @@
 </section>
 
 <footer class="foot">
-  <span>© Hermi Wang · MMXXVI</span>
-  <a href="../work.html" data-hover>Work</a>
+  <span>© Hermi Wang · 2026</span>
+  <a href="../contact.html" data-hover>Contact</a>
 </footer>
 
 <script>
