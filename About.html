@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Hermi Wang</title>
+<link rel="preload" href="fonts/CreatoDisplay-Regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="fonts/CreatoDisplay-Medium.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="fonts/CreatoDisplay-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="fonts/CreatoDisplay-Light.otf" as="font" type="font/otf" crossorigin>
+<style>
+  @font-face { font-family: 'Creato Display'; src: url('fonts/CreatoDisplay-Light.otf') format('opentype'); font-weight: 300; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Creato Display'; src: url('fonts/CreatoDisplay-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Creato Display'; src: url('fonts/CreatoDisplay-RegularItalic.otf') format('opentype'); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'Creato Display'; src: url('fonts/CreatoDisplay-Medium.otf') format('opentype'); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Creato Display'; src: url('fonts/CreatoDisplay-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Creato Display'; src: url('fonts/CreatoDisplay-Black.otf') format('opentype'); font-weight: 900; font-style: normal; font-display: swap; }
+
+  :root {
+    --bg: #ffffff;
+    --ink: #111111;
+    --muted: #888884;
+    --rule: #ECECEA;
+    --accent: #C23B22;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Creato Display', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body, a, button { cursor: none; }
+  }
+
+  /* Cursor */
+  .cursor {
+    position: fixed; top: 0; left: 0;
+    width: 8px; height: 8px;
+    background: var(--ink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 220ms cubic-bezier(.2,.7,.2,1), height 220ms cubic-bezier(.2,.7,.2,1), background 220ms ease;
+  }
+  .cursor.hover { width: 24px; height: 24px; background: var(--accent); }
+  @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+
+  /* Nav */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 28px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 100;
+    background: var(--bg);
+  }
+  .nav-name {
+    font-family: 'Creato Display', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; align-items: center;
+    gap: clamp(36px, 6vw, 88px);
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Creato Display', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .nav-links a.active::after,
+  .nav-links a:hover::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 100%; height: 2px;
+    background: currentColor;
+  }
+  .hamburger {
+    display: none;
+    width: 26px; height: 18px;
+    position: relative;
+    background: none; border: none;
+  }
+  .hamburger span {
+    position: absolute; left: 0;
+    width: 100%; height: 2px;
+    background: var(--ink);
+  }
+  .hamburger span:nth-child(1) { top: 0; }
+  .hamburger span:nth-child(2) { top: 8px; }
+  .hamburger span:nth-child(3) { top: 16px; }
+
+  /* Layout */
+  .about {
+    padding: 140px 48px 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: #f1efe9;
+    overflow: hidden;
+  }
+  .about-media .img-slot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .about-copy {
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 60ch;
+  }
+
+  .about-title {
+    font-family: 'Creato Display', sans-serif;
+    font-weight: 700;
+    font-size: clamp(44px, 5.4vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: #111111;
+  }
+  .about-subtitle {
+    font-family: 'Creato Display', sans-serif;
+    font-weight: 500;
+    font-size: clamp(12px, 1.1vw, 15px);
+    line-height: 1.55;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .about-subtitle.accent {
+    color: var(--accent);
+  }
+  .about-subtitle.accent .bar {
+    display: inline-block;
+    margin: 0 8px;
+    color: var(--accent);
+    opacity: 0.55;
+  }
+
+  .about-body {
+    font-family: 'Creato Display', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-top: 4px;
+    text-wrap: pretty;
+  }
+  .about-body--lede { margin-top: 12px; }
+  .about-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .about-list li {
+    font-family: 'Creato Display', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+    padding-left: 22px;
+    position: relative;
+  }
+  .about-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+  .about-list a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 1px;
+    transition: color 240ms, border-color 240ms;
+  }
+  .about-list a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .about-note {
+    font-family: 'Creato Display', sans-serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 18px;
+  }
+
+  /* Footer */
+  .foot {
+    padding: 28px 48px 36px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Creato Display', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .nav { padding: 22px 24px; }
+    .nav-name, .nav-links a { font-size: 20px; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      align-items: flex-start; gap: 18px;
+      position: fixed; top: 64px; left: 0; right: 0;
+      background: var(--bg);
+      padding: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-links.open a { font-size: 22px; }
+    .hamburger { display: block; }
+
+    .about {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 110px 24px 60px;
+    }
+    .about-media { aspect-ratio: 4 / 5; max-width: 480px; }
+    .foot { padding: 20px 24px; flex-direction: column; gap: 8px; }
+  }
+
+  /* Static image-slot replacement (deployable build) — :where() = zero specificity so existing class rules win */
+  :where(.img-slot) { display: inline-block; position: relative; overflow: hidden; width: 240px; height: 160px; vertical-align: top; }
+  :where(.img-slot) > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav class="nav" data-screen-label="00 Nav">
+  <a href="Portfolio.html" class="nav-name">Hermi Wang</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="Work.html">Work</a></li>
+    <li><a href="About.html" class="active">About</a></li>
+    <li><a href="Contact.html">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="about" data-screen-label="01 About">
+  <div class="about-media" style="background-color: rgb(255, 255, 255)">
+    <span class="img-slot" style="width: 300px; margin: 100px 0px 0px 100px; height: 500px"><img src="assets/images/about-portrait.webp" alt="Hermi Wang portrait" fetchpriority="high"></span>
+  </div>
+
+  <div class="about-copy">
+    <h1 class="about-title">Hermi Wang</h1>
+    <p class="about-subtitle">Experienced Storyteller &amp; Marketing Professional</p>
+    <p class="about-subtitle accent">
+      Artistic Flair<span class="bar">|</span>Digital Nativity<span class="bar">|</span>Business Acumen<span class="bar">|</span>Cultural Literacy
+    </p>
+    <p class="about-body">
+      Multidisciplinary, culturally omnivorous creative strategist and marketer with 8+ years of experience translating big ideas into intuitive language that builds engagement and communities. Track record of leading concept-to-execution omnichannel campaigns across diverse sectors &amp; multiple mediums — from editorial and social, to brand and product launches, to client-facing strategy decks. Equally comfortable shaping creative briefs, art-directing deliverables, and digging into data to optimize for results.
+    </p>
+    <p class="about-body about-body--lede">When I’m free you’ll find me:</p>
+    <ul class="about-list">
+      <li>studying food history and developing original recipes at <a href="https://www.instagram.com/vagabondingtable" target="_blank" rel="noopener" data-hover>@vagabondingtable</a>.</li>
+      <li>writing essays on <a href="https://substack.com/@hermandnutix" target="_blank" rel="noopener" data-hover>Substack</a>.</li>
+    </ul>
+    <p class="about-note">Resume upon request.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <span>© Hermi Wang · MMXXVI</span>
+  <a href="About.html" data-hover>About</a>
+</footer>
+
+<script>
+(function () {
+  const c = document.getElementById('cursor');
+  let tx = 0, ty = 0, x = 0, y = 0;
+  document.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+  (function loop() {
+    x += (tx - x) * 0.28;
+    y += (ty - y) * 0.28;
+    c.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a, button, [data-hover]').forEach(el => {
+    el.addEventListener('mouseenter', () => c.classList.add('hover'));
+    el.addEventListener('mouseleave', () => c.classList.remove('hover'));
+  });
+})();
+(function () {
+  const btn = document.getElementById('hamburger');
+  const links = document.getElementById('navLinks');
+  btn.addEventListener('click', () => links.classList.toggle('open'));
+})();
+/* When framed (preview pane / sandboxed embed), retarget _blank links to _top so the click
+   escapes the parent sandbox. In production (no parent frame) behavior is unchanged. */
+(function () {
+  if (window.top !== window.self) {
+    document.querySelectorAll('a[target="_blank"]').forEach(a => a.setAttribute('target', '_top'));
+  }
+})();
+</script>
+
+</body>
+</html>
